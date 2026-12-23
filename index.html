@@ -164,11 +164,46 @@ footer{text-align:center;color:#aa9890;font-size:10px;padding:18px}
 </div>
 </section>
 
+
 <section id="journal" class="hidden">
- <h2>Mi diario</h2><p class="muted">Un espacio privado para ordenar tus pensamientos.</p>
- <div class="card"><h3>¿Cómo me encuentro hoy?</h3><select id="mood"><option value="">Elige cómo te sientes</option><option>😊 Bien</option><option>😌 Tranquila</option><option>😴 Cansada</option><option>😵 Saturada</option><option>🥰 Motivada</option></select><h3>¿Qué tengo en la cabeza?</h3><textarea id="journalText" placeholder="Escribe libremente, sin juzgarte..."></textarea><h3>Un pequeño logro de hoy</h3><textarea id="win" placeholder="Hoy estoy orgullosa de..."></textarea><button onclick="saveJournal()">Guardar entrada de hoy</button></div>
- <div class="card"><h3>Entradas anteriores</h3><div id="entries" class="muted">Todavía no hay entradas guardadas.</div></div>
+  <h2>Mi diario ♡</h2>
+  <p class="muted">Un espacio para parar, escucharte y dedicarte un ratito.</p>
+
+  <div class="card">
+    <h3>🌷 ¿Cómo me encuentro hoy?</h3>
+    <select id="mood">
+      <option value="">Elige cómo te sientes</option>
+      <option>😊 Bien</option>
+      <option>😌 Tranquila</option>
+      <option>😴 Cansada</option>
+      <option>😵 Saturada</option>
+      <option>🥰 Motivada</option>
+      <option>🤍 Sensible</option>
+      <option>🌧️ Desanimada</option>
+      <option>✨ Ilusionada</option>
+    </select>
+
+    <h3>✨ Algo bonito de hoy</h3>
+    <textarea id="win" placeholder="Hoy me ha hecho feliz..."></textarea>
+
+    <h3>💭 ¿Qué tengo en la cabeza?</h3>
+    <textarea id="journalText" placeholder="Escribe libremente, sin juzgarte..."></textarea>
+
+    <h3>🌱 ¿Qué me gustaría mejorar mañana?</h3>
+    <textarea id="tomorrow" placeholder="Mañana me gustaría..."></textarea>
+
+    <h3>🤍 Algo por lo que estoy agradecida</h3>
+    <textarea id="gratitude" placeholder="Hoy agradezco..."></textarea>
+
+    <button onclick="saveJournal()">Guardar entrada de hoy</button>
+  </div>
+
+  <div class="card">
+    <h3>📖 Mis entradas anteriores</h3>
+    <div id="entries" class="muted">Todavía no hay entradas guardadas.</div>
+  </div>
 </section>
+
 <section id="focus" class="hidden"><h2>Modo concentración</h2><div class="card"><p class="muted">Activa No molestar en tu iPhone, deja el móvil apartado y trabaja en una sola cosa.</p><button onclick="show('study')">Abrir temporizador</button></div></section>
 <section id="settings" class="hidden">
  <h2>Ajustes</h2><div class="card"><h3>Recordatorios</h3><p class="muted">Puedes activar avisos mientras Daily Glow está abierta. En iPhone, las notificaciones web requieren instalar la app en pantalla de inicio y conceder permiso. Los avisos programados cuando está cerrada necesitan una configuración adicional de notificaciones push.</p><button class="soft" onclick="enableNotifications()">Permitir notificaciones</button><p class="muted" id="notifyStatus"></p></div>
@@ -187,7 +222,6 @@ footer{text-align:center;color:#aa9890;font-size:10px;padding:18px}
 </nav>
 <script>
 const $=id=>document.getElementById(id);
-const 
 const daily=[
 'Empezar la mañana sin prisas',
 'Beber agua al comenzar el día',
@@ -201,7 +235,6 @@ const daily=[
 'Desconectar del móvil antes de dormir'
 ];
 const room=['Hacer la cama','Guardar ropa y zapatos','Despejar el escritorio','Recoger superficies','Dejar el suelo despejado'];
-const 
 const habits=[
 'Beber agua durante el día',
 'Apartar el móvil durante el estudio',
@@ -231,7 +264,25 @@ function show(id,el){document.querySelectorAll('main section').forEach(s=>s.clas
 $('priority').addEventListener('change',e=>{data.priority=e.target.value;save()});
 function saveNotes(){data.notes=$('studyNotes').value;save();alert('Notas guardadas 🤎')}
 function saveWeek(){data.week=$('weekNotes').value;data.goal=$('weeklyGoal').value;save();alert('Semana guardada 🤎')}
-function saveJournal(){data.journal.push({date:key(),mood:$('mood').value,text:$('journalText').value,win:$('win').value});save();$('journalText').value='';$('win').value='';alert('Entrada guardada en este dispositivo 🤎')}
+
+function saveJournal(){
+ data.journal.push({
+  date:key(),
+  mood:$('mood').value,
+  text:$('journalText').value,
+  win:$('win').value,
+  tomorrow:$('tomorrow').value,
+  gratitude:$('gratitude').value
+ });
+ save();
+ $('mood').value='';
+ $('journalText').value='';
+ $('win').value='';
+ $('tomorrow').value='';
+ $('gratitude').value='';
+ alert('Entrada guardada en este dispositivo 🤎');
+}
+
 let interval=null,remaining=1500;
 function resetTimer(){clearInterval(interval);interval=null;remaining=Number($('duration').value)*60;displayTimer()}
 function displayTimer(){$('timer').textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0')}
