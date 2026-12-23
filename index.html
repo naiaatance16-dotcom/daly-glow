@@ -120,9 +120,29 @@ footer{text-align:center;color:#aa9890;font-size:10px;padding:18px}
 </nav>
 <script>
 const $=id=>document.getElementById(id);
-const daily=['Empezar la mañana sin prisas','Llevar lo necesario al trabajo','Ir al gimnasio según mi planificación','Avanzar con la universidad','Dejar mi habitación recogida','Preparar las cosas de mañana'];
+const 
+const daily=[
+'Empezar la mañana sin prisas',
+'Beber agua al comenzar el día',
+'Llevar lo necesario al trabajo',
+'Ir al gimnasio según mi planificación',
+'Avanzar con la universidad',
+'Dedicar 10 minutos a recoger mi habitación',
+'Preparar las cosas de mañana',
+'Escribir en mi diario',
+'Leer antes de dormir',
+'Desconectar del móvil antes de dormir'
+];
 const room=['Hacer la cama','Guardar ropa y zapatos','Despejar el escritorio','Recoger superficies','Dejar el suelo despejado'];
-const habits=['Apartar el móvil durante el estudio','Dedicar tiempo a la lectura','Cuidar de mi bienestar','Preparar el día siguiente'];
+const 
+const habits=[
+'Beber agua durante el día',
+'Apartar el móvil durante el estudio',
+'Dedicar tiempo a la lectura',
+'Cuidar de mi bienestar',
+'Escribir en mi diario',
+'Preparar el día siguiente'
+];
 const defaults={checks:{},custom:[],notes:'',week:'',journal:[],priority:'Universidad',goal:'Mantener mi habitación ordenada'};
 let data=JSON.parse(localStorage.getItem('dailyGlow')||'null')||defaults;
 function save(){localStorage.setItem('dailyGlow',JSON.stringify(data));render()}
