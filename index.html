@@ -222,7 +222,33 @@ footer{text-align:center;color:#aa9890;font-size:10px;padding:18px}
     <h3>Mis logros 🏆</h3>
     <div id="achievements"></div>
   </div>
+<div class="card">
+  <h3>Mis retos semanales 🌷</h3>
+  <p class="muted">Pequeños desafíos para avanzar a mi ritmo.</p>
 
+  <label class="item">
+    <input type="checkbox" id="challengeGym">
+    <span>Completar mis sesiones de gimnasio</span>
+  </label>
+
+  <label class="item">
+    <input type="checkbox" id="challengeStudy">
+    <span>Avanzar con la universidad</span>
+  </label>
+
+  <label class="item">
+    <input type="checkbox" id="challengeRoutine">
+    <span>Mantener mi rutina nocturna</span>
+  </label>
+
+  <label class="item">
+    <input type="checkbox" id="challengeRoom">
+    <span>Dedicar tiempo a ordenar mi habitación</span>
+  </label>
+
+  <p class="muted">Cada reto completado: 50 XP.</p>
+  <button class="soft" onclick="saveChallenges()">Guardar retos completados</button>
+</div>
   <div class="card">
     <h3>Mis recompensas 🎁</h3>
     <p class="muted">Escribe pequeños premios que te gustaría darte al alcanzar tus objetivos.</p>
@@ -363,9 +389,31 @@ function render(){
 function show(id,el){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));$(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(el)el.classList.add('active');else{let b=document.querySelector(`nav button[data-page="${id}"]`);if(b)b.classList.add('active')}window.scrollTo(0,0)}
 $('priority').addEventListener('change',e=>{data.priority=e.target.value;save()});
 function saveRewards(){
-data.rewards=$('rewards').value;
-save();
-alert('Recompensas guardadas 🤎');
+ data.rewards=$('rewards').value;
+ save();
+ alert('Recompensas guardadas 🤎');
+}
+
+function saveChallenges(){
+ data.challenges??={};
+ data.challengeXP??={};
+
+ const tasks=['challengeGym','challengeStudy','challengeRoutine','challengeRoom'];
+
+ tasks.forEach(id=>{
+  const completed=$(id).checked;
+  const wasCompleted=!!data.challenges[id];
+
+  if(completed && !wasCompleted){
+   data.xp=(data.xp||0)+50;
+   data.challengeXP[id]=true;
+  }
+
+  data.challenges[id]=completed;
+ });
+
+ save();
+ alert('¡Retos guardados! 🌷');
 }
 function saveNotes(){data.notes=$('studyNotes').value;save();alert('Notas guardadas 🤎')}
 function saveWeek(){data.week=$('weekNotes').value;data.goal=$('weeklyGoal').value;save();alert('Semana guardada 🤎')}
