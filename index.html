@@ -505,4 +505,59 @@ $('today').textContent=new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'nume
 render();resetTimer();
 if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
+ <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAjkTHWHKNtzFOkFAfC7KDfDly5X2C0nQ8",
+  authDomain: "daily-glow-46b7a.firebaseapp.com",
+  projectId: "daily-glow-46b7a",
+  storageBucket: "daily-glow-46b7a.firebasestorage.app",
+  messagingSenderId: "686099415267",
+  appId: "1:686099415267:web:562012fa1847eb644445d6"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+window.registerAccount = async function() {
+  const email = document.getElementById("accountEmail").value.trim();
+  const password = document.getElementById("accountPassword").value;
+  const status = document.getElementById("accountStatus");
+
+  try {
+    await createUserWithEmailAndPassword(auth, email, password);
+    status.textContent = "¡Cuenta creada correctamente! 🤎";
+  } catch (error) {
+    status.textContent = "No se pudo crear la cuenta: " + error.message;
+  }
+};
+
+window.loginAccount = async function() {
+  const email = document.getElementById("accountEmail").value.trim();
+  const password = document.getElementById("accountPassword").value;
+  const status = document.getElementById("accountStatus");
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    status.textContent = "¡Has iniciado sesión! 🌷";
+  } catch (error) {
+    status.textContent = "No se pudo iniciar sesión: " + error.message;
+  }
+};
+
+onAuthStateChanged(auth, user => {
+  if (user) {
+    document.getElementById("accountStatus").textContent =
+      "Sesión iniciada: " + user.email;
+  }
+});
+</script>
 </body></html>
