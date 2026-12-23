@@ -78,7 +78,18 @@ footer{text-align:center;color:#aa9890;font-size:10px;padding:18px}
 <section id="account" style="padding:16px; max-width:500px; margin:auto;">
   <div class="card">
     <h3>Mi cuenta 🤎</h3>
-    <p class="muted">Próximamente podrás guardar tu progreso en la nube.</p>
+    <p class="muted">Accede para guardar tu progreso de forma segura.</p>
+
+    <label for="accountEmail">Correo electrónico</label>
+    <input id="accountEmail" type="email" placeholder="Tu correo electrónico">
+
+    <label for="accountPassword">Contraseña</label>
+    <input id="accountPassword" type="password" placeholder="Tu contraseña">
+
+    <button class="soft" type="button" onclick="registerAccount()">Crear cuenta</button>
+    <button class="line" type="button" onclick="loginAccount()">Iniciar sesión</button>
+
+    <p id="accountStatus" class="muted"></p>
   </div>
 </section>
 
