@@ -571,8 +571,20 @@ onAuthStateChanged(auth, user => {
     document.getElementById("logoutButton").onclick =
       () => signOut(auth);
 
-  } else {
-    location.reload();
+   } else {
+    account.innerHTML = `
+      <div class="card">
+        <h3>Mi cuenta 🤎</h3>
+        <p class="muted">Accede para guardar tu progreso de forma segura.</p>
+        <label for="accountEmail">Correo electrónico</label>
+        <input id="accountEmail" type="email" placeholder="Tu correo electrónico">
+        <label for="accountPassword">Contraseña</label>
+        <input id="accountPassword" type="password" placeholder="Tu contraseña">
+        <button class="soft" type="button" onclick="registerAccount()">Crear cuenta</button>
+        <button class="line" type="button" onclick="loginAccount()">Iniciar sesión</button>
+        <p id="accountStatus" class="muted"></p>
+      </div>
+    `;
   }
 });
 </script>
