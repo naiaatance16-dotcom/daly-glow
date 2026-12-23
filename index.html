@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f2e7e1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Daily Glow">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>Daily Glow</title>
+<style>
+:root{--bg:#faf6f2;--panel:#fffdfa;--cream:#f2e7e1;--pink:#ead5d0;--rose:#bd9188;--brown:#654e46;--muted:#927d75;--line:#eaded8;--green:#71816b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--brown);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+header{padding:24px 20px 16px;background:var(--cream);border-radius:0 0 28px 28px}
+.brand{font-family:Georgia,serif;font-size:30px;letter-spacing:-1px;margin:2px 0}.eyebrow{font-size:10px;letter-spacing:1.6px;color:var(--muted);font-weight:700}
+.sub{font-size:13px;color:var(--muted);margin-top:5px}.toprow{display:flex;justify-content:space-between;align-items:center}
+main{max-width:620px;margin:auto;padding:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:16px;margin:12px 0;box-shadow:0 3px 14px #74574b0a}
+h2{font:22px Georgia,serif;margin:8px 0 4px}h3{font-size:15px;margin:4px 0 12px}.muted{color:var(--muted);font-size:13px}.progress{height:9px;background:#eee3dd;border-radius:20px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:var(--rose);width:0;transition:.2s}
+.stats{display:flex;justify-content:space-between;align-items:center;font-size:13px}.big{font:26px Georgia,serif}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fffdfaee;backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:none;border:0;color:var(--muted);font-size:10px;padding:5px 2px;min-width:52px}nav button b{display:block;font-size:19px;font-weight:400;margin-bottom:3px}nav button.active{color:var(--brown)}
+button,.btn{border:0;border-radius:13px;background:var(--brown);color:white;padding:12px 15px;font-weight:600;font-size:14px}
+button.soft{background:var(--cream);color:var(--brown)}button.line{background:white;border:1px solid var(--line);color:var(--brown)}
+input,textarea,select{width:100%;border:1px solid var(--line);border-radius:12px;background:#fffdfa;padding:12px;color:var(--brown);font:inherit;margin:5px 0 9px}textarea{min-height:90px;resize:vertical}
+.item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f1e9e4;font-size:14px}.item:last-child{border:0}
+input[type=checkbox]{width:19px;height:19px;accent-color:var(--rose);margin:0;flex:none}.done{color:#a99b94;text-decoration:line-through}
+.pill{display:inline-block;background:var(--cream);border-radius:99px;padding:6px 10px;font-size:11px;color:var(--muted)}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row button{flex:none}
+.hidden{display:none!important}.quote{background:var(--cream);padding:16px;border-radius:16px;font:16px Georgia,serif;line-height:1.5}
+.smallbtn{padding:8px 10px;font-size:12px}.taskmeta{font-size:11px;color:var(--muted);margin-top:3px}
+footer{text-align:center;color:#aa9890;font-size:10px;padding:18px}
+</style>
+</head>
+<body>
+<header>
+ <div class="toprow"><div><div class="eyebrow">YOUR PERSONAL SPACE</div><div class="brand">daily glow.</div><div class="sub">Pequeños pasos, grandes cambios.</div></div><div style="font-size:30px">✿</div></div>
+</header>
+<main>
+<section id="home">
+ <h2>Tu espacio, tu ritmo.</h2><p class="muted" id="today"></p>
+ <div class="card">
+  <div class="stats"><strong>Mi progreso de hoy</strong><span class="pill" id="level">Nivel 1 · Empezando</span></div>
+  <div class="stats" style="margin-top:12px"><span><span class="big" id="points">0</span> puntos glow</span><span id="count">0 tareas</span></div>
+  <div class="progress"><span id="bar"></span></div><div class="muted">Cada pequeño paso cuenta. Sin penalizaciones.</div>
+ </div>
+ <div class="card"><h3>Mi prioridad de hoy</h3><select id="priority"><option>Universidad</option><option>Organizar mi habitación</option><option>Cuidar de mí</option><option>Descansar</option></select></div>
+ <div class="card"><h3>Una nota para hoy</h3><div class="quote">No necesito hacerlo todo. Solo necesito dar el siguiente paso.</div></div>
+ <div class="card"><h3>Recordatorio amable</h3><p class="muted">Empieza por cinco minutos. Aparta el móvil y abre solamente la tarea que toca ahora.</p><button class="soft" onclick="show('focus')">Ir a modo concentración</button></div>
+</section>
+<section id="day" class="hidden">
+ <h2>Mi día</h2><p class="muted">Tu rutina orientativa de lunes a viernes.</p>
+ <div class="card"><h3>Mi horario</h3><div class="item">☀️ <span>06:45 · Despertar, desayuno y estiramientos</span></div><div class="item">♡ <span>07:10–17:15 · Trabajo</span></div><div class="item">✧ <span>17:45–19:45 · Gimnasio y ducha</span></div><div class="item">📚 <span>Desde las 20:05 · Universidad, cena y descanso</span></div></div>
+ <div class="card"><h3>Checklist diaria</h3><div id="dailyList"></div></div>
+ <div class="card"><h3>Añadir una tarea</h3><input id="newTask" placeholder="¿Qué necesitas hacer?"><button onclick="addTask()">Añadir tarea</button><div id="customList"></div></div>
+</section>
+<section id="habits" class="hidden">
+ <h2>Mis hábitos</h2><p class="muted">Pequeñas acciones que hacen más fácil tu día.</p>
+ <div class="card"><h3>Mantenimiento de habitación</h3><div id="roomList"></div></div>
+ <div class="card"><h3>Mis hábitos diarios</h3><div id="habitList"></div></div>
+ <div class="card"><h3>Desconexión digital</h3><p class="muted">Prueba 30 minutos de estudio sin redes. Deja el móvil fuera de tu alcance.</p><div id="digitalList"></div></div>
+</section>
+<section id="study" class="hidden">
+ <h2>Study mode</h2><p class="muted">Una cosa cada vez. Elige un paso pequeño y empieza.</p>
+ <div class="card"><h3>Temporizador de concentración</h3><select id="duration"><option value="15">15 minutos</option><option value="25" selected>25 minutos</option><option value="45">45 minutos</option></select><div class="big" style="text-align:center;font-size:42px;padding:12px" id="timer">25:00</div><div class="row"><button onclick="startTimer()">Empezar</button><button class="soft" onclick="pauseTimer()">Pausar</button><button class="line" onclick="resetTimer()">Reiniciar</button></div><p class="muted">El temporizador funciona mientras la página está abierta.</p></div>
+ <div class="card"><h3>Mis tareas universitarias</h3><textarea id="studyNotes" placeholder="Trabajos, entregas, exámenes y próximos pasos..."></textarea><button class="soft" onclick="saveNotes()">Guardar mis notas</button></div>
+ <div class="card"><h3>Protocolo anti-procrastinación</h3><p class="muted">1. Abre el material.<br>2. Escribe qué tienes que hacer.<br>3. Haz solamente cinco minutos.<br>4. Continúa si puedes.</p></div>
+</section>
+<section id="week" class="hidden">
+ <h2>Mi semana</h2><p class="muted">Entre semana: trabajo, gimnasio y universidad. El fin de semana: descanso y tiempo personal.</p>
+ <div class="card"><h3>Prioridades de esta semana</h3><textarea id="weekNotes" placeholder="1. Universidad&#10;2. Organización personal&#10;3. Bienestar..."></textarea><button class="soft" onclick="saveWeek()">Guardar prioridades</button></div>
+ <div class="card"><h3>Mi reto semanal</h3><select id="weeklyGoal"><option>Mantener mi habitación ordenada</option><option>Leer un poquito cada día</option><option>Desconectar de las redes sociales</option><option>Preparar mis tareas con antelación</option></select></div>
+ <div class="card"><h3>Fin de semana</h3><p class="quote">Descansar también forma parte de una vida organizada. Disfruta, desconecta y deja solo un pequeño espacio para preparar la semana si te apetece.</p></div>
+</section>
+<section id="journal" class="hidden">
+ <h2>Mi diario</h2><p class="muted">Un espacio privado para ordenar tus pensamientos.</p>
+ <div class="card"><h3>¿Cómo me encuentro hoy?</h3><select id="mood"><option value="">Elige cómo te sientes</option><option>😊 Bien</option><option>😌 Tranquila</option><option>😴 Cansada</option><option>😵 Saturada</option><option>🥰 Motivada</option></select><h3>¿Qué tengo en la cabeza?</h3><textarea id="journalText" placeholder="Escribe libremente, sin juzgarte..."></textarea><h3>Un pequeño logro de hoy</h3><textarea id="win" placeholder="Hoy estoy orgullosa de..."></textarea><button onclick="saveJournal()">Guardar entrada de hoy</button></div>
+ <div class="card"><h3>Entradas anteriores</h3><div id="entries" class="muted">Todavía no hay entradas guardadas.</div></div>
+</section>
+<section id="focus" class="hidden"><h2>Modo concentración</h2><div class="card"><p class="muted">Activa No molestar en tu iPhone, deja el móvil apartado y trabaja en una sola cosa.</p><button onclick="show('study')">Abrir temporizador</button></div></section>
+<section id="settings" class="hidden">
+ <h2>Ajustes</h2><div class="card"><h3>Recordatorios</h3><p class="muted">Puedes activar avisos mientras Daily Glow está abierta. En iPhone, las notificaciones web requieren instalar la app en pantalla de inicio y conceder permiso. Los avisos programados cuando está cerrada necesitan una configuración adicional de notificaciones push.</p><button class="soft" onclick="enableNotifications()">Permitir notificaciones</button><p class="muted" id="notifyStatus"></p></div>
+ <div class="card"><h3>Tus datos</h3><p class="muted">Se guardan localmente en este dispositivo. No se envían a una cuenta.</p><button class="line" onclick="exportData()">Exportar copia de seguridad</button> <button class="line" onclick="clearData()">Borrar todos mis datos</button></div>
+</section>
+<footer>DAILY GLOW · GROW AT YOUR OWN PACE</footer>
+</main>
+<nav>
+ <button class="active" data-page="home" onclick="show('home',this)"><b>⌂</b>Inicio</button>
+ <button data-page="day" onclick="show('day',this)"><b>☼</b>Mi día</button>
+ <button data-page="habits" onclick="show('habits',this)"><b>♡</b>Hábitos</button>
+ <button data-page="study" onclick="show('study',this)"><b>▤</b>Estudios</button>
+ <button data-page="week" onclick="show('week',this)"><b>▦</b>Semana</button>
+ <button data-page="journal" onclick="show('journal',this)"><b>✎</b>Diario</button>
+ <button data-page="settings" onclick="show('settings',this)"><b>⚙</b>Ajustes</button>
+</nav>
+<script>
+const $=id=>document.getElementById(id);
+const daily=['Empezar la mañana sin prisas','Llevar lo necesario al trabajo','Ir al gimnasio según mi planificación','Avanzar con la universidad','Dejar mi habitación recogida','Preparar las cosas de mañana'];
+const room=['Hacer la cama','Guardar ropa y zapatos','Despejar el escritorio','Recoger superficies','Dejar el suelo despejado'];
+const habits=['Apartar el móvil durante el estudio','Dedicar tiempo a la lectura','Cuidar de mi bienestar','Preparar el día siguiente'];
+const defaults={checks:{},custom:[],notes:'',week:'',journal:[],priority:'Universidad',goal:'Mantener mi habitación ordenada'};
+let data=JSON.parse(localStorage.getItem('dailyGlow')||'null')||defaults;
+function save(){localStorage.setItem('dailyGlow',JSON.stringify(data));render()}
+function key(){return new Date().toISOString().slice(0,10)}
+function checked(k){return !!(data.checks[key()]||{})[k]}
+function checkboxList(id,items,prefix){$(id).innerHTML=items.map((s,i)=>`<label class="item"><input type="checkbox" ${checked(prefix+i)?'checked':''} onchange="toggle('${prefix+i}',this.checked)"><span class="${checked(prefix+i)?'done':''}">${s}</span></label>`).join('')}
+function toggle(k,v){data.checks[key()]??={};data.checks[key()][k]=v;save()}
+function addTask(){let v=$('newTask').value.trim();if(!v)return;data.custom.push(v);$('newTask').value='';save()}
+function render(){
+ checkboxList('dailyList',daily,'d');checkboxList('roomList',room,'r');checkboxList('habitList',habits,'h');checkboxList('digitalList',['He hecho 30 minutos sin redes sociales'],'x');
+ $('customList').innerHTML=data.custom.map((s,i)=>`<div class="item">${s}<button class="line smallbtn" onclick="data.custom.splice(${i},1);save()">Quitar</button></div>`).join('');
+ $('priority').value=data.priority;$('studyNotes').value=data.notes;$('weekNotes').value=data.week;$('weeklyGoal').value=data.goal;
+ let n=Object.values(data.checks[key()]||{}).filter(Boolean).length+data.custom.length*0;
+ $('points').textContent=n*10;$('count').textContent=n+' acciones';$('bar').style.width=Math.min(100,n/16*100)+'%';
+ $('level').textContent=n>=30?'Nivel 3 · Constante':n>=12?'Nivel 2 · En marcha':'Nivel 1 · Empezando';
+ $('entries').innerHTML=data.journal.length?data.journal.slice().reverse().map(e=>`<div class="item"><div><strong>${e.date}</strong><br>${e.mood||''}<div class="taskmeta">${(e.text||'').replace(/</g,'&lt;').slice(0,180)}</div></div></div>`).join(''):'Todavía no hay entradas guardadas.';
+}
+function show(id,el){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));$(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(el)el.classList.add('active');else{let b=document.querySelector(`nav button[data-page="${id}"]`);if(b)b.classList.add('active')}window.scrollTo(0,0)}
+$('priority').addEventListener('change',e=>{data.priority=e.target.value;save()});
+function saveNotes(){data.notes=$('studyNotes').value;save();alert('Notas guardadas 🤎')}
+function saveWeek(){data.week=$('weekNotes').value;data.goal=$('weeklyGoal').value;save();alert('Semana guardada 🤎')}
+function saveJournal(){data.journal.push({date:key(),mood:$('mood').value,text:$('journalText').value,win:$('win').value});save();$('journalText').value='';$('win').value='';alert('Entrada guardada en este dispositivo 🤎')}
+let interval=null,remaining=1500;
+function resetTimer(){clearInterval(interval);interval=null;remaining=Number($('duration').value)*60;displayTimer()}
+function displayTimer(){$('timer').textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0')}
+function startTimer(){if(interval)return;if(remaining<=0)resetTimer();interval=setInterval(()=>{remaining--;displayTimer();if(remaining<=0){clearInterval(interval);interval=null;if('Notification'in window&&Notification.permission==='granted')new Notification('Daily Glow',{body:'¡Has terminado tu bloque de concentración! Tómate un descanso.'});else alert('¡Bloque terminado! Tómate un descanso.')}},1000)}
+function pauseTimer(){clearInterval(interval);interval=null}
+$('duration').addEventListener('change',resetTimer);
+async function enableNotifications(){if(!('Notification'in window)){$('notifyStatus').textContent='Este navegador no permite notificaciones.';return}let p=await Notification.requestPermission();$('notifyStatus').textContent=p==='granted'?'Permiso concedido. Los avisos se mostrarán cuando la app esté activa.':'Permiso no concedido.'}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='daily-glow-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function clearData(){if(confirm('¿Seguro que quieres borrar todos tus datos de Daily Glow de este dispositivo?')){localStorage.removeItem('dailyGlow');data=defaults;save()}}
+$('today').textContent=new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
+render();resetTimer();
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
