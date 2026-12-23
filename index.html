@@ -81,10 +81,45 @@ footer{text-align:center;color:#aa9890;font-size:10px;padding:18px}
 </section>
 <section id="habits" class="hidden">
  <h2>Mis hábitos</h2><p class="muted">Pequeñas acciones que hacen más fácil tu día.</p>
- <div class="card"><h3>Mantenimiento de habitación</h3><div id="roomList"></div></div>
- <div class="card"><h3>Mis hábitos diarios</h3><div id="habitList"></div></div>
- <div class="card"><h3>Desconexión digital</h3><p class="muted">Prueba 30 minutos de estudio sin redes. Deja el móvil fuera de tu alcance.</p><div id="digitalList"></div></div>
+ 
+<div class="card">
+  <h3>☀️ Mi rutina de mañana</h3>
+  <div class="item">☐ <span>Levantarme a las 06:30</span></div>
+  <div class="item">☐ <span>Beber un vaso de agua</span></div>
+  <div class="item">☐ <span>Hacer 5 minutos de estiramientos</span></div>
+  <div class="item">☐ <span>Aseo y cuidado personal</span></div>
+  <div class="item">☐ <span>Desayunar tranquilamente</span></div>
+  <div class="item">☐ <span>Preparar y revisar mis cosas</span></div>
+</div>
+
+<div class="card">
+  <h3>🌷 Mantenimiento de habitación</h3>
+  <div id="roomList"></div>
+</div>
+
+<div class="card">
+  <h3>♡ Mis hábitos diarios</h3>
+  <div id="habitList"></div>
+</div>
+
+<div class="card">
+  <h3>🌙 Mi rutina de noche</h3>
+  <div class="item">☐ <span>Recoger mi habitación durante 10 minutos</span></div>
+  <div class="item">☐ <span>Preparar la ropa y las cosas de mañana</span></div>
+  <div class="item">☐ <span>Escribir en mi diario</span></div>
+  <div class="item">☐ <span>Realizar mi cuidado personal</span></div>
+  <div class="item">☐ <span>Leer un poquito</span></div>
+  <div class="item">☐ <span>Desconectar del móvil a las 22:00</span></div>
+  <div class="item">☐ <span>Acostarme a las 22:30</span></div>
+</div>
+
+<div class="card">
+  <h3>📵 Desconexión digital</h3>
+  <p class="muted">Regálate pequeños momentos sin pantallas. Durante el estudio y antes de dormir, deja el móvil a un lado.</p>
+  <div id="digitalList"></div>
+</div>
 </section>
+
 <section id="study" class="hidden">
  <h2>Study mode</h2><p class="muted">Una cosa cada vez. Elige un paso pequeño y empieza.</p>
  <div class="card"><h3>Temporizador de concentración</h3><select id="duration"><option value="15">15 minutos</option><option value="25" selected>25 minutos</option><option value="45">45 minutos</option></select><div class="big" style="text-align:center;font-size:42px;padding:12px" id="timer">25:00</div><div class="row"><button onclick="startTimer()">Empezar</button><button class="soft" onclick="pauseTimer()">Pausar</button><button class="line" onclick="resetTimer()">Reiniciar</button></div><p class="muted">El temporizador funciona mientras la página está abierta.</p></div>
