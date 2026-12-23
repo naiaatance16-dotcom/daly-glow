@@ -93,10 +93,42 @@ footer{text-align:center;color:#aa9890;font-size:10px;padding:18px}
 </section>
 <section id="week" class="hidden">
  <h2>Mi semana</h2><p class="muted">Entre semana: trabajo, gimnasio y universidad. El fin de semana: descanso y tiempo personal.</p>
- <div class="card"><h3>Prioridades de esta semana</h3><textarea id="weekNotes" placeholder="1. Universidad&#10;2. Organización personal&#10;3. Bienestar..."></textarea><button class="soft" onclick="saveWeek()">Guardar prioridades</button></div>
- <div class="card"><h3>Mi reto semanal</h3><select id="weeklyGoal"><option>Mantener mi habitación ordenada</option><option>Leer un poquito cada día</option><option>Desconectar de las redes sociales</option><option>Preparar mis tareas con antelación</option></select></div>
- <div class="card"><h3>Fin de semana</h3><p class="quote">Descansar también forma parte de una vida organizada. Disfruta, desconecta y deja solo un pequeño espacio para preparar la semana si te apetece.</p></div>
+ 
+<div class="card">
+  <h3>Mis prioridades de esta semana</h3>
+  <textarea id="weekNotes" placeholder="1. Universidad&#10;2. Organización personal&#10;3. Bienestar..."></textarea>
+  <button class="soft" onclick="saveWeek()">Guardar prioridades</button>
+</div>
+
+<div class="card">
+  <h3>Mi planificación semanal</h3>
+  <div class="item">♡ <span><b>Lunes:</b> Trabajo · Gimnasio · Universidad</span></div>
+  <div class="item">♡ <span><b>Martes:</b> Trabajo · Gimnasio · Universidad</span></div>
+  <div class="item">♡ <span><b>Miércoles:</b> Trabajo · Gimnasio · Universidad</span></div>
+  <div class="item">♡ <span><b>Jueves:</b> Trabajo · Gimnasio · Universidad</span></div>
+  <div class="item">♡ <span><b>Viernes:</b> Trabajo · Gimnasio · Universidad</span></div>
+  <div class="item">☁️ <span><b>Sábado:</b> Descanso · Pareja · Tiempo personal</span></div>
+  <div class="item">🌷 <span><b>Domingo:</b> Descanso · Organización · Preparar la semana</span></div>
+</div>
+
+<div class="card">
+  <h3>Mi reto semanal</h3>
+  <select id="weeklyGoal">
+    <option>Mantener mi habitación ordenada</option>
+    <option>Leer un poquito cada día</option>
+    <option>Desconectar de las redes sociales</option>
+    <option>Preparar mis tareas con antelación</option>
+    <option>Mantener mis rutinas con tranquilidad</option>
+    <option>Ser constante con la universidad</option>
+  </select>
+</div>
+
+<div class="card">
+  <h3>Fin de semana</h3>
+  <p class="quote">Descansar también forma parte de una vida organizada. Disfruta, desconecta y deja solo un pequeño espacio para preparar la semana si te apetece.</p>
+</div>
 </section>
+
 <section id="journal" class="hidden">
  <h2>Mi diario</h2><p class="muted">Un espacio privado para ordenar tus pensamientos.</p>
  <div class="card"><h3>¿Cómo me encuentro hoy?</h3><select id="mood"><option value="">Elige cómo te sientes</option><option>😊 Bien</option><option>😌 Tranquila</option><option>😴 Cansada</option><option>😵 Saturada</option><option>🥰 Motivada</option></select><h3>¿Qué tengo en la cabeza?</h3><textarea id="journalText" placeholder="Escribe libremente, sin juzgarte..."></textarea><h3>Un pequeño logro de hoy</h3><textarea id="win" placeholder="Hoy estoy orgullosa de..."></textarea><button onclick="saveJournal()">Guardar entrada de hoy</button></div>
