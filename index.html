@@ -561,7 +561,7 @@ onAuthStateChanged(auth, user => {
   const appContent = document.getElementById("appContent");
 
   appContent.style.display = user ? "block" : "none";
-
+document.querySelector("nav").style.display = user ? "flex" : "none";
   if (user) {
     account.innerHTML = `
       <div class="card">
