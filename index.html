@@ -577,6 +577,7 @@ document.querySelector("nav").style.display = user ? "flex" : "none";
       () => signOut(auth);
 
    } else {
+   window.show("home");
     account.innerHTML = `
       <div class="card">
         <h3>Mi cuenta 🤎</h3>
