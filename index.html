@@ -204,6 +204,58 @@ footer{text-align:center;color:#aa9890;font-size:10px;padding:18px}
   </div>
 </section>
 
+<section id="evolution" class="hidden">
+  <h2>Mi evolución 🌷</h2>
+  <p class="muted">Cada pequeño paso cuenta. Sigue creciendo a tu ritmo.</p>
+
+  <div class="card">
+    <h3>Mi progreso</h3>
+    <div class="big" id="xpTotal">0 XP</div>
+    <h3 id="levelName">🌱 Nivel 1 · Semilla</h3>
+    <div class="progress">
+      <div id="xpBar" style="width:0%"></div>
+    </div>
+    <p class="muted" id="xpNext">100 XP para el siguiente nivel</p>
+  </div>
+
+  <div class="card">
+    <h3>Mis logros 🏆</h3>
+    <div id="achievements"></div>
+  </div>
+
+  <div class="card">
+    <h3>Mis recompensas 🎁</h3>
+    <p class="muted">Escribe pequeños premios que te gustaría darte al alcanzar tus objetivos.</p>
+    <textarea id="rewards" placeholder="Ej. Una tarde de película, comprarme un libro..."></textarea>
+    <button class="soft" onclick="saveRewards()">Guardar mis recompensas</button>
+  </div>
+</section>
+<section id="evolution" class="hidden">
+  <h2>Mi evolución 🌷</h2>
+  <p class="muted">Cada pequeño paso cuenta. Sigue creciendo a tu ritmo.</p>
+
+  <div class="card">
+    <h3>Mi progreso</h3>
+    <div class="big" id="xpTotal">0 XP</div>
+    <h3 id="levelName">🌱 Nivel 1 · Semilla</h3>
+    <div class="progress">
+      <div id="xpBar" style="width:0%"></div>
+    </div>
+    <p class="muted" id="xpNext">100 XP para el siguiente nivel</p>
+  </div>
+
+  <div class="card">
+    <h3>Mis logros 🏆</h3>
+    <div id="achievements"></div>
+  </div>
+
+  <div class="card">
+    <h3>Mis recompensas 🎁</h3>
+    <p class="muted">Escribe pequeños premios que te gustaría darte al alcanzar tus objetivos.</p>
+    <textarea id="rewards" placeholder="Ej. Una tarde de película, comprarme un libro..."></textarea>
+    <button class="soft" onclick="saveRewards()">Guardar mis recompensas</button>
+  </div>
+</section>
 <section id="focus" class="hidden"><h2>Modo concentración</h2><div class="card"><p class="muted">Activa No molestar en tu iPhone, deja el móvil apartado y trabaja en una sola cosa.</p><button onclick="show('study')">Abrir temporizador</button></div></section>
 <section id="settings" class="hidden">
  <h2>Ajustes</h2><div class="card"><h3>Recordatorios</h3><p class="muted">Puedes activar avisos mientras Daily Glow está abierta. En iPhone, las notificaciones web requieren instalar la app en pantalla de inicio y conceder permiso. Los avisos programados cuando está cerrada necesitan una configuración adicional de notificaciones push.</p><button class="soft" onclick="enableNotifications()">Permitir notificaciones</button><p class="muted" id="notifyStatus"></p></div>
@@ -217,8 +269,11 @@ footer{text-align:center;color:#aa9890;font-size:10px;padding:18px}
  <button data-page="habits" onclick="show('habits',this)"><b>♡</b>Hábitos</button>
  <button data-page="study" onclick="show('study',this)"><b>▤</b>Estudios</button>
  <button data-page="week" onclick="show('week',this)"><b>▦</b>Semana</button>
- <button data-page="journal" onclick="show('journal',this)"><b>✎</b>Diario</button>
- <button data-page="settings" onclick="show('settings',this)"><b>⚙</b>Ajustes</button>
+ 
+<button data-page="journal" onclick="show('journal',this)"><b>✎</b>Diario</button>
+<button data-page="evolution" onclick="show('evolution',this)"><b>✧</b>Evolución</button>
+<button data-page="settings" onclick="show('settings',this)"><b>⚙</b>Ajustes</button>
+
 </nav>
 <script>
 const $=id=>document.getElementById(id);
@@ -249,19 +304,69 @@ function save(){localStorage.setItem('dailyGlow',JSON.stringify(data));render()}
 function key(){return new Date().toISOString().slice(0,10)}
 function checked(k){return !!(data.checks[key()]||{})[k]}
 function checkboxList(id,items,prefix){$(id).innerHTML=items.map((s,i)=>`<label class="item"><input type="checkbox" ${checked(prefix+i)?'checked':''} onchange="toggle('${prefix+i}',this.checked)"><span class="${checked(prefix+i)?'done':''}">${s}</span></label>`).join('')}
-function toggle(k,v){data.checks[key()]??={};data.checks[key()][k]=v;save()}
+function toggle(k,v){
+ data.checks[key()]??={};
+ data.earnedChecks??={};
+ data.checks[key()][k]=v;
+ const rewardKey=key()+':'+k;
+ if(v && !data.earnedChecks[rewardKey]){
+  data.xp=(data.xp||0)+10;
+  data.earnedChecks[rewardKey]=true;
+ }
+ save();
+}
 function addTask(){let v=$('newTask').value.trim();if(!v)return;data.custom.push(v);$('newTask').value='';save()}
 function render(){
- checkboxList('dailyList',daily,'d');checkboxList('roomList',room,'r');checkboxList('habitList',habits,'h');checkboxList('digitalList',['He hecho 30 minutos sin redes sociales'],'x');
+ checkboxList('dailyList',daily,'d');
+ checkboxList('roomList',room,'r');
+ checkboxList('habitList',habits,'h');
+ checkboxList('digitalList',['He hecho 30 minutos sin redes sociales'],'x');
+
  $('customList').innerHTML=data.custom.map((s,i)=>`<div class="item">${s}<button class="line smallbtn" onclick="data.custom.splice(${i},1);save()">Quitar</button></div>`).join('');
- $('priority').value=data.priority;$('studyNotes').value=data.notes;$('weekNotes').value=data.week;$('weeklyGoal').value=data.goal;
- let n=Object.values(data.checks[key()]||{}).filter(Boolean).length+data.custom.length*0;
- $('points').textContent=n*10;$('count').textContent=n+' acciones';$('bar').style.width=Math.min(100,n/16*100)+'%';
+
+ $('priority').value=data.priority;
+ $('studyNotes').value=data.notes;
+ $('weekNotes').value=data.week;
+ $('weeklyGoal').value=data.goal;
+
+ let n=Object.values(data.checks[key()]||{}).filter(Boolean).length;
+ $('points').textContent=(data.xp||0);
+ $('count').textContent=n+' acciones';
+ $('bar').style.width=Math.min(100,n/16*100)+'%';
  $('level').textContent=n>=30?'Nivel 3 · Constante':n>=12?'Nivel 2 · En marcha':'Nivel 1 · Empezando';
+
+ let xp=data.xp||0;
+ let levels=[
+  {name:'🌱 Nivel 1 · Semilla',min:0,next:100},
+  {name:'🌿 Nivel 2 · Brote',min:100,next:300},
+  {name:'🌷 Nivel 3 · Flor',min:300,next:600},
+  {name:'🌳 Nivel 4 · Jardín',min:600,next:1000},
+  {name:'🌸 Nivel 5 · Floreciendo',min:1000,next:1000}
+ ];
+ let current=levels.slice().reverse().find(l=>xp>=l.min)||levels[0];
+ $('xpTotal').textContent=xp+' XP';
+ $('levelName').textContent=current.name;
+ $('xpBar').style.width=(current.min===1000?100:Math.min(100,(xp-current.min)/(current.next-current.min)*100))+'%';
+ $('xpNext').textContent=xp>=1000?'¡Has alcanzado el nivel máximo! 🌸':(current.next-xp)+' XP para el siguiente nivel';
+
+ $('rewards').value=data.rewards||'';
+
+ $('achievements').innerHTML=[
+  {name:'🌱 Primeros pasos',ok:xp>=10},
+  {name:'📚 Mente curiosa',ok:Object.keys(data.earnedChecks||{}).filter(k=>k.includes(':d')).length>=10},
+  {name:'🧺 Espacio en calma',ok:Object.keys(data.earnedChecks||{}).filter(k=>k.includes(':r')).length>=10},
+  {name:'🌷 Creciendo',ok:Object.keys(data.earnedChecks||{}).filter(k=>k.includes(':h')).length>=10}
+ ].map(a=>`<div class="item">${a.ok?'🏆':'🔒'} ${a.name}</div>`).join('');
+
  $('entries').innerHTML=data.journal.length?data.journal.slice().reverse().map(e=>`<div class="item"><div><strong>${e.date}</strong><br>${e.mood||''}<div class="taskmeta">${(e.text||'').replace(/</g,'&lt;').slice(0,180)}</div></div></div>`).join(''):'Todavía no hay entradas guardadas.';
 }
 function show(id,el){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));$(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(el)el.classList.add('active');else{let b=document.querySelector(`nav button[data-page="${id}"]`);if(b)b.classList.add('active')}window.scrollTo(0,0)}
 $('priority').addEventListener('change',e=>{data.priority=e.target.value;save()});
+function saveRewards(){
+data.rewards=$('rewards').value;
+save();
+alert('Recompensas guardadas 🤎');
+}
 function saveNotes(){data.notes=$('studyNotes').value;save();alert('Notas guardadas 🤎')}
 function saveWeek(){data.week=$('weekNotes').value;data.goal=$('weeklyGoal').value;save();alert('Semana guardada 🤎')}
 
