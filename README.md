@@ -1,2 +1,2 @@
-# daly-glow
-My personal daly-glow app.
+# daliy-glow
+My personal daliy-glow app.
