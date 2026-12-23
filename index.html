@@ -554,9 +554,24 @@ window.loginAccount = async function() {
 };
 
 onAuthStateChanged(auth, user => {
+  const account = document.getElementById("account");
+
   if (user) {
-    document.getElementById("accountStatus").textContent =
-      "Sesión iniciada: " + user.email;
+    account.innerHTML = `
+      <div class="card">
+        <h3>¡Hola! 🤎</h3>
+        <p class="muted">Has iniciado sesión con:</p>
+        <p>${user.email}</p>
+        <p class="muted">Tu cuenta está preparada.</p>
+        <button class="line" id="logoutButton">Cerrar sesión</button>
+      </div>
+    `;
+
+    document.getElementById("logoutButton").onclick =
+      () => signOut(auth);
+
+  } else {
+    location.reload();
   }
 });
 </script>
