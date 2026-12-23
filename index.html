@@ -558,6 +558,9 @@ window.loginAccount = async function() {
 
 onAuthStateChanged(auth, user => {
   const account = document.getElementById("account");
+  const appContent = document.getElementById("appContent");
+
+  appContent.style.display = user ? "block" : "none";
 
   if (user) {
     account.innerHTML = `
