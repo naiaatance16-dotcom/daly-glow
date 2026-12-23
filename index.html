@@ -19,9 +19,46 @@ header{padding:24px 20px 16px;background:var(--cream);border-radius:0 0 28px 28p
 main{max-width:620px;margin:auto;padding:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:16px;margin:12px 0;box-shadow:0 3px 14px #74574b0a}
 h2{font:22px Georgia,serif;margin:8px 0 4px}h3{font-size:15px;margin:4px 0 12px}.muted{color:var(--muted);font-size:13px}.progress{height:9px;background:#eee3dd;border-radius:20px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:var(--rose);width:0;transition:.2s}
 .stats{display:flex;justify-content:space-between;align-items:center;font-size:13px}.big{font:26px Georgia,serif}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fffdfaee;backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5}
-nav button{background:none;border:0;color:var(--muted);font-size:10px;padding:5px 2px;min-width:52px}nav button b{display:block;font-size:19px;font-weight:400;margin-bottom:3px}nav button.active{color:var(--brown)}
-button,.btn{border:0;border-radius:13px;background:var(--brown);color:white;padding:12px 15px;font-weight:600;font-size:14px}
+nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ background:#fffdfaee;
+ backdrop-filter:blur(14px);
+ border-top:1px solid var(--line);
+ display:flex;
+ justify-content:flex-start;
+ overflow-x:auto;
+ overflow-y:hidden;
+ white-space:nowrap;
+ padding:9px 8px calc(9px + env(safe-area-inset-bottom));
+ z-index:5;
+ gap:4px;
+ -webkit-overflow-scrolling:touch;
+ scrollbar-width:none;
+}
+nav::-webkit-scrollbar{
+ display:none;
+}nav button{
+ background:none;
+ border:0;
+ color:var(--muted);
+ font-size:11px;
+ padding:7px 5px;
+ min-width:76px;
+ flex:0 0 76px;
+ white-space:nowrap;
+}
+nav button b{
+ display:block;
+ font-size:23px;
+ font-weight:400;
+ margin-bottom:4px;
+}
+nav button.active{
+ color:var(--brown);
+}button,.btn{border:0;border-radius:13px;background:var(--brown);color:white;padding:12px 15px;font-weight:600;font-size:14px}
 button.soft{background:var(--cream);color:var(--brown)}button.line{background:white;border:1px solid var(--line);color:var(--brown)}
 input,textarea,select{width:100%;border:1px solid var(--line);border-radius:12px;background:#fffdfa;padding:12px;color:var(--brown);font:inherit;margin:5px 0 9px}textarea{min-height:90px;resize:vertical}
 .item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f1e9e4;font-size:14px}.item:last-child{border:0}
