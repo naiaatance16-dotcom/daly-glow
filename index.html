@@ -765,10 +765,15 @@ function renderCalendarEvents() {
           </p>
           ${event.notes ? `<p>${escapeCalendarText(event.notes)}</p>` : ''}
         </div>
-        <button class="soft" onclick="deleteCalendarEvent(${event.id})">
-          Quitar
-        </button>
-      </div>
+        <div style="display:flex;gap:6px">
+  <button class="soft" onclick="editCalendarEvent(${event.id})">
+    Editar
+  </button>
+
+  <button class="soft" onclick="deleteCalendarEvent(${event.id})">
+    Quitar
+  </button>
+</div>
     `).join('')
     : '<p class="muted">Todavía no tienes eventos para este día.</p>';
 }
