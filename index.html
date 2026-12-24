@@ -426,8 +426,25 @@ function addTask(){
  checkboxList('habitList',habits,'h');
  checkboxList('digitalList',['He hecho 30 minutos sin redes sociales'],'x');
 
- $('customList').innerHTML=data.custom.map((s,i)=>`<div class="item">${s}<button class="line smallbtn" onclick="data.custom.splice(${i},1);save()">Quitar</button></div>`).join('');
+$('customList').innerHTML = data.custom.map((task,i) => {
+  if(typeof task === 'string'){
+    task = {id: i, text: task, done: false};
+    data.custom[i] = task;
+  }
 
+  return `
+    <label class="item">
+      <input type="checkbox"
+        ${task.done ? 'checked disabled' : ''}
+        onchange="toggleCustomTask(${task.id})">
+      <span class="${task.done ? 'done' : ''}">${task.text}</span>
+      <button type="button" class="line smallbtn"
+        onclick="data.custom.splice(${i},1);save();event.preventDefault()">
+        Quitar
+      </button>
+    </label>
+  `;
+}).join('');
  $('priority').value=data.priority;
  $('studyNotes').value=data.notes;
  $('weekNotes').value=data.week;
