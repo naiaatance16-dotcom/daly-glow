@@ -148,7 +148,16 @@ footer{text-align:center;color:#aa9890;font-size:10px;padding:18px}
       <strong id="calendarMonth"></strong>
       <button class="soft" type="button" onclick="changeCalendarMonth(1)">›</button>
     </div>
-
+<div class="calendar-filters">
+  <label for="calendarFilter">Filtrar eventos:</label>
+  <select id="calendarFilter" onchange="changeCalendarFilter(this.value)">
+    <option value="Todas">Todas las categorías</option>
+    <option value="Universidad">📚 Universidad</option>
+    <option value="Trabajo">💼 Trabajo</option>
+    <option value="Personal">🤎 Personal</option>
+    <option value="Salud">🌿 Salud</option>
+  </select>
+</div>
     <div class="calendar-weekdays">
       <span>L</span>
       <span>M</span>
