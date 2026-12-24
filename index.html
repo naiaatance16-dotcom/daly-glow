@@ -859,7 +859,13 @@ function changeCalendarMonth(amount) {
 }
 
 window.changeCalendarMonth = changeCalendarMonth;
+function changeCalendarFilter(category) {
+  calendarFilter = category;
+  renderCalendar();
+  renderCalendarEvents();
+}
 
+window.changeCalendarFilter = changeCalendarFilter;
 renderCalendar();
 
  $('priority').addEventListener('change',e=>{data.priority=e.target.value;save()});
