@@ -137,34 +137,67 @@ footer{text-align:center;color:#aa9890;font-size:10px;padding:18px}
  <div class="card"><h3>Una nota para hoy</h3><div class="quote">No necesito hacerlo todo. Solo necesito dar el siguiente paso.</div></div>
  <div class="card"><h3>Recordatorio amable</h3><p class="muted">Empieza por cinco minutos. Aparta el móvil y abre solamente la tarea que toca ahora.</p><button class="soft" onclick="show('focus')">Ir a modo concentración</button></div>
 </section>
- <section id="calendar" class="hidden">
+
+<section id="calendar" class="hidden">
   <h2>Mi calendario</h2>
   <p class="muted">Organiza tus días a tu manera.</p>
 
   <div class="card">
     <div class="stats">
-<button class="soft" type="button" onclick="changeCalendarMonth(-1)">‹</button>
-     <strong id="calendarMonth">Diciembre 2026</strong>
-<button class="soft" type="button" onclick="changeCalendarMonth(1)">›</button>
+      <button class="soft" type="button" onclick="changeCalendarMonth(-1)">‹</button>
+      <strong id="calendarMonth"></strong>
+      <button class="soft" type="button" onclick="changeCalendarMonth(1)">›</button>
     </div>
 
-    <div id="calendarFilters"></div>
-<div class="calendar-weekdays">
-  <span>L</span>
-  <span>M</span>
-  <span>X</span>
-  <span>J</span>
-  <span>V</span>
-  <span>S</span>
-  <span>D</span>
-</div>
+    <div class="calendar-weekdays">
+      <span>L</span>
+      <span>M</span>
+      <span>X</span>
+      <span>J</span>
+      <span>V</span>
+      <span>S</span>
+      <span>D</span>
+    </div>
 
-<div id="calendarGrid" class="calendar-grid"></div>  </div>
+    <div id="calendarGrid" class="calendar-grid"></div>
+  </div>
 
-  <button class="soft" type="button">
+  <button class="soft" type="button" onclick="openEventForm()">
     + Añadir evento
   </button>
+
+  <div id="eventForm" class="card hidden">
+    <h3 id="eventFormDate">Nuevo evento</h3>
+
+    <label for="eventTitle">Nombre del evento</label>
+    <input id="eventTitle" placeholder="Ej. Entregar trabajo">
+
+    <label for="eventCategory">Categoría</label>
+    <select id="eventCategory">
+      <option value="Universidad">📚 Universidad</option>
+      <option value="Trabajo">💼 Trabajo</option>
+      <option value="Personal">🤎 Personal</option>
+      <option value="Salud">🌿 Salud</option>
+    </select>
+
+    <label for="eventTime">Hora (opcional)</label>
+    <input id="eventTime" type="time">
+
+    <label for="eventNotes">Notas (opcional)</label>
+    <textarea id="eventNotes" placeholder="Detalles del evento..."></textarea>
+
+    <button type="button" onclick="saveCalendarEvent()">
+      Guardar evento
+    </button>
+
+    <button class="soft" type="button" onclick="closeEventForm()">
+      Cancelar
+    </button>
+
+    <div id="eventList"></div>
+  </div>
 </section>
+
 <section id="day" class="hidden">
  <h2>Mi día</h2><p class="muted">Tu rutina orientativa de lunes a viernes.</p>
 <div class="card">
