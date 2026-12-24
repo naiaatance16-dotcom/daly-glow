@@ -632,6 +632,13 @@ async function deleteCalendarEvent(userId, eventId) {
     doc(db, "users", userId, "calendar", eventId)
   );
 }
+ // EDITAR EVENTO DEL CALENDARIO
+async function updateCalendarEvent(userId, eventId, eventData) {
+  await updateDoc(
+    doc(db, "users", userId, "calendar", eventId),
+    eventData
+  );
+} 
 document.getElementById("appContent").style.display = "none";
 
 window.registerAccount = async function() {
