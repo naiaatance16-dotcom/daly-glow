@@ -604,7 +604,7 @@ apiKey: "AIzaSyAjkTHWHKNtzFOkFAfC7DKfDly5X2C0nQ8",
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
-
+const db = getFirestore(app);
 document.getElementById("appContent").style.display = "none";
 
 window.registerAccount = async function() {
