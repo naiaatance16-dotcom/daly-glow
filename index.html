@@ -605,7 +605,10 @@ function renderCalendar() {
 
   $('calendarGrid').innerHTML = html;
 }
-
+function changeCalendarMonth(amount) {
+  calendarDate.setMonth(calendarDate.getMonth() + amount);
+  renderCalendar();
+}
 renderCalendar();
  $('priority').addEventListener('change',e=>{data.priority=e.target.value;save()});
 function saveRewards(){
