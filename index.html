@@ -639,6 +639,116 @@ function selectCalendarDay(year, month, day) {
 
 window.selectCalendarDay = selectCalendarDay;
 
+let selectedCalendarDate = null;
+
+function selectCalendarDay(year, month, day) {
+  selectedCalendarDate = [
+    year,
+    String(month + 1).padStart(2, '0'),
+    String(day).padStart(2, '0')
+  ].join('-');
+
+  openEventForm();
+}
+
+window.selectCalendarDay = selectCalendarDay;
+
+function openEventForm() {
+  if (!selectedCalendarDate) {
+    selectedCalendarDate = [
+      calendarDate.getFullYear(),
+      String(calendarDate.getMonth() + 1).padStart(2, '0'),
+      '01'
+    ].join('-');
+  }
+
+  const date = new Date(selectedCalendarDate + 'T12:00:00');
+
+  $('eventFormDate').textContent =
+    date.toLocaleDateString('es-ES', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    });
+
+  $('eventForm').classList.remove('hidden');
+
+  renderCalendarEvents();
+}
+
+window.openEventForm = openEventForm;
+
+function closeEventForm() {
+  $('eventForm').classList.add('hidden');
+}
+
+window.closeEventForm = closeEventForm;
+
+function saveCalendarEvent() {
+  const title = $('eventTitle').value.trim();
+
+  if (!title) {
+    alert('Escribe un nombre para el evento 🤎');
+    return;
+  }
+
+  data.events.push({
+    id: Date.now(),
+    date: selectedCalendarDate,
+    title: title,
+    category: $('eventCategory').value,
+    time: $('eventTime').value,
+    notes: $('eventNotes').value.trim()
+  });
+
+  save();
+
+  $('eventTitle').value = '';
+  $('eventTime').value = '';
+  $('eventNotes').value = '';
+
+  renderCalendarEvents();
+  renderCalendar();
+
+  alert('¡Evento guardado! 🤎');
+}
+
+window.saveCalendarEvent = saveCalendarEvent;
+
+function renderCalendarEvents() {
+  const events = data.events.filter(
+    event => event.date === selectedCalendarDate
+  );
+
+  $('eventList').innerHTML = events.length
+    ? events.map(event => `
+      <div class="item">
+        <div>
+          <strong>${event.title}</strong>
+          <p class="muted">
+            ${event.category}
+            ${event.time ? ' · ' + event.time : ''}
+          </p>
+          ${event.notes ? `<p>${event.notes}</p>` : ''}
+        </div>
+        <button class="soft" onclick="deleteCalendarEvent(${event.id})">
+          Quitar
+        </button>
+      </div>
+    `).join('')
+    : '<p class="muted">Todavía no tienes eventos para este día.</p>';
+}
+
+function deleteCalendarEvent(id) {
+  data.events = data.events.filter(event => event.id !== id);
+  save();
+  renderCalendarEvents();
+  renderCalendar();
+}
+
+window.deleteCalendarEvent = deleteCalendarEvent;
+
 function changeCalendarMonth(amount) {
   calendarDate.setMonth(calendarDate.getMonth() + amount);
   renderCalendar();
