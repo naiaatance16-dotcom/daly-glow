@@ -568,6 +568,7 @@ function show(id,el){document.querySelectorAll('main section').forEach(s=>s.clas
 // CALENDARIO MENSUAL
 let calendarDate = new Date(2026, 11, 1);
 
+
 function renderCalendar() {
   const year = calendarDate.getFullYear();
   const month = calendarDate.getMonth();
@@ -597,7 +598,11 @@ function renderCalendar() {
       year === new Date().getFullYear();
 
     html += `
-      <div class="calendar-day ${isToday ? 'today' : ''}">
+      <div
+        class="calendar-day ${isToday ? 'today' : ''}"
+        onclick="selectCalendarDay(${year}, ${month}, ${day})"
+        style="cursor:pointer"
+      >
         ${day}
       </div>
     `;
@@ -605,11 +610,29 @@ function renderCalendar() {
 
   $('calendarGrid').innerHTML = html;
 }
+
+function selectCalendarDay(year, month, day) {
+  const selectedDate = new Date(year, month, day);
+
+  const dateText = selectedDate.toLocaleDateString('es-ES', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric'
+  });
+
+  alert('Has seleccionado: ' + dateText);
+}
+
+window.selectCalendarDay = selectCalendarDay;
+
 function changeCalendarMonth(amount) {
   calendarDate.setMonth(calendarDate.getMonth() + amount);
   renderCalendar();
 }
- window.changeCalendarMonth = changeCalendarMonth;
+
+window.changeCalendarMonth = changeCalendarMonth;
+
 renderCalendar();
  $('priority').addEventListener('change',e=>{data.priority=e.target.value;save()});
 function saveRewards(){
