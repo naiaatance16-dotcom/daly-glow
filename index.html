@@ -615,6 +615,17 @@ async function saveCalendarEvent(userId, eventData) {
     }
   );
 }
+  // CARGAR EVENTOS DEL CALENDARIO
+async function loadCalendarEvents(userId) {
+  const calendarRef = collection(db, "users", userId, "calendar");
+  const calendarQuery = query(calendarRef, orderBy("date", "asc"));
+  const snapshot = await getDocs(calendarQuery);
+
+  return snapshot.docs.map(item => ({
+    id: item.id,
+    ...item.data()
+  }));
+}
 document.getElementById("appContent").style.display = "none";
 
 window.registerAccount = async function() {
