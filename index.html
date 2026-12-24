@@ -565,7 +565,49 @@ $('customList').innerHTML = data.custom.map((task,i) => {
  $('entries').innerHTML=data.journal.length?data.journal.slice().reverse().map(e=>`<div class="item"><div><strong>${e.date}</strong><br>${e.mood||''}<div class="taskmeta">${(e.text||'').replace(/</g,'&lt;').slice(0,180)}</div></div></div>`).join(''):'Todavía no hay entradas guardadas.';
 }
 function show(id,el){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));$(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(el)el.classList.add('active');else{let b=document.querySelector(`nav button[data-page="${id}"]`);if(b)b.classList.add('active')}window.scrollTo(0,0)}
-$('priority').addEventListener('change',e=>{data.priority=e.target.value;save()});
+// CALENDARIO MENSUAL
+let calendarDate = new Date(2026, 11, 1);
+
+function renderCalendar() {
+  const year = calendarDate.getFullYear();
+  const month = calendarDate.getMonth();
+
+  const monthName = calendarDate.toLocaleDateString('es-ES', {
+    month: 'long',
+    year: 'numeric'
+  });
+
+  $('calendarMonth').textContent =
+    monthName.charAt(0).toUpperCase() + monthName.slice(1);
+
+  const firstDay = new Date(year, month, 1).getDay();
+  const offset = (firstDay + 6) % 7;
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+  let html = '';
+
+  for (let i = 0; i < offset; i++) {
+    html += '<div></div>';
+  }
+
+  for (let day = 1; day <= daysInMonth; day++) {
+    const isToday =
+      day === new Date().getDate() &&
+      month === new Date().getMonth() &&
+      year === new Date().getFullYear();
+
+    html += `
+      <div class="calendar-day ${isToday ? 'today' : ''}">
+        ${day}
+      </div>
+    `;
+  }
+
+  $('calendarGrid').innerHTML = html;
+}
+
+renderCalendar();
+ $('priority').addEventListener('change',e=>{data.priority=e.target.value;save()});
 function saveRewards(){
  data.rewards=$('rewards').value;
  save();
