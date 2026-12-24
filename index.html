@@ -108,6 +108,25 @@ footer{text-align:center;color:#aa9890;font-size:10px;padding:18px}
  <div class="card"><h3>Una nota para hoy</h3><div class="quote">No necesito hacerlo todo. Solo necesito dar el siguiente paso.</div></div>
  <div class="card"><h3>Recordatorio amable</h3><p class="muted">Empieza por cinco minutos. Aparta el móvil y abre solamente la tarea que toca ahora.</p><button class="soft" onclick="show('focus')">Ir a modo concentración</button></div>
 </section>
+ <section id="calendar" class="hidden">
+  <h2>Mi calendario</h2>
+  <p class="muted">Organiza tus días a tu manera.</p>
+
+  <div class="card">
+    <div class="stats">
+      <button class="soft" type="button">‹</button>
+      <strong id="calendarMonth">Diciembre 2026</strong>
+      <button class="soft" type="button">›</button>
+    </div>
+
+    <div id="calendarFilters"></div>
+    <div id="calendarGrid"></div>
+  </div>
+
+  <button class="soft" type="button">
+    + Añadir evento
+  </button>
+</section>
 <section id="day" class="hidden">
  <h2>Mi día</h2><p class="muted">Tu rutina orientativa de lunes a viernes.</p>
 <div class="card">
