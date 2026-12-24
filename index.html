@@ -626,6 +626,12 @@ async function loadCalendarEvents(userId) {
     ...item.data()
   }));
 }
+  // ELIMINAR EVENTO DEL CALENDARIO
+async function deleteCalendarEvent(userId, eventId) {
+  await deleteDoc(
+    doc(db, "users", userId, "calendar", eventId)
+  );
+}
 document.getElementById("appContent").style.display = "none";
 
 window.registerAccount = async function() {
