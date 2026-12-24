@@ -609,6 +609,7 @@ function changeCalendarMonth(amount) {
   calendarDate.setMonth(calendarDate.getMonth() + amount);
   renderCalendar();
 }
+ window.changeCalendarMonth = changeCalendarMonth;
 renderCalendar();
  $('priority').addEventListener('change',e=>{data.priority=e.target.value;save()});
 function saveRewards(){
