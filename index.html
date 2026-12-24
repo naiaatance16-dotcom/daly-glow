@@ -616,7 +616,7 @@ function show(id,el){document.querySelectorAll('main section').forEach(s=>s.clas
 
 let calendarDate = new Date(2026, 11, 1);
 let selectedCalendarDate = null;
-
+let editingEventId = null;
 data.events ??= [];
 
 function escapeCalendarText(value) {
