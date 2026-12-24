@@ -718,6 +718,7 @@ function closeEventForm() {
 
 window.closeEventForm = closeEventForm;
 
+
 function saveCalendarEvent() {
   const title = $('eventTitle').value.trim();
 
@@ -726,14 +727,30 @@ function saveCalendarEvent() {
     return;
   }
 
-  data.events.push({
-    id: Date.now(),
+  const eventData = {
     date: selectedCalendarDate,
     title: title,
     category: $('eventCategory').value,
     time: $('eventTime').value,
     notes: $('eventNotes').value.trim()
-  });
+  };
+
+  if (editingEventId !== null) {
+    const event = data.events.find(
+      event => event.id === editingEventId
+    );
+
+    if (event) {
+      Object.assign(event, eventData);
+    }
+
+    editingEventId = null;
+  } else {
+    data.events.push({
+      id: Date.now(),
+      ...eventData
+    });
+  }
 
   save();
 
@@ -744,8 +761,10 @@ function saveCalendarEvent() {
   renderCalendarEvents();
   renderCalendar();
 
-  alert('¡Evento guardado! 🤎');
+  alert('¡Evento guardado correctamente! 🤎');
 }
+
+
 
 window.saveCalendarEvent = saveCalendarEvent;
 function editCalendarEvent(id) {
