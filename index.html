@@ -814,8 +814,10 @@ function editCalendarEvent(id) {
 window.editCalendarEvent = editCalendarEvent;
 function renderCalendarEvents() {
   const events = data.events.filter(
-    event => event.date === selectedCalendarDate
-  );
+  event =>
+    event.date === selectedCalendarDate &&
+    (calendarFilter === 'Todas' || event.category === calendarFilter)
+);
 
   $('eventList').innerHTML = events.length
     ? events.map(event => `
