@@ -605,6 +605,16 @@ apiKey: "AIzaSyAjkTHWHKNtzFOkFAfC7DKfDly5X2C0nQ8",
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+  // CALENDARIO DAILY GLOW
+async function saveCalendarEvent(userId, eventData) {
+  return await addDoc(
+    collection(db, "users", userId, "calendar"),
+    {
+      ...eventData,
+      createdAt: new Date().toISOString()
+    }
+  );
+}
 document.getElementById("appContent").style.display = "none";
 
 window.registerAccount = async function() {
