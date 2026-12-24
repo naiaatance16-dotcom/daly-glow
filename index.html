@@ -400,6 +400,14 @@ function toggle(k,v){
  }
  save();
 }
+ function toggleCustomTask(id){
+  const task = data.custom.find(t => t.id === id);
+  if(!task || task.done) return;
+
+  task.done = true;
+  data.xp = (data.xp || 0) + 10;
+  save();
+}
 function addTask(){
   let v = $('newTask').value.trim();
   if(!v)return;
