@@ -611,14 +611,14 @@ function renderCalendar() {
       year === new Date().getFullYear();
 
     html += `
-      <div
-        class="calendar-day ${isToday ? 'today' : ''}"
-        onclick="selectCalendarDay(${year}, ${month}, ${day})"
-        style="cursor:pointer"
-      >
-        ${day}
-      </div>
-    `;
+  <div
+    class="calendar-day ${isToday ? 'today' : ''}"
+    onclick="selectCalendarDay(${year}, ${month}, ${day})"
+    style="cursor:pointer"
+  >
+    ${day}
+  </div>
+`;
   }
 
   $('calendarGrid').innerHTML = html;
