@@ -813,6 +813,7 @@ function editCalendarEvent(id) {
 
 window.editCalendarEvent = editCalendarEvent;
 function renderCalendarEvents() {
+ console.log('Filtro activo:', calendarFilter);
   const events = data.events.filter(
   event =>
     event.date === selectedCalendarDate &&
