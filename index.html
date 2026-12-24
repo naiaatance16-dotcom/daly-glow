@@ -673,8 +673,10 @@ function renderCalendar() {
     const dateKey = formatCalendarDate(new Date(year, month, day));
     const isToday = dateKey === formatCalendarDate(new Date());
     const isSelected = dateKey === selectedCalendarDate;
-    const hasEvents = data.events.some(event => event.date === dateKey);
-
+const hasEvents = data.events.some(event =>
+  event.date === dateKey &&
+  (calendarFilter === 'Todas' || event.category === calendarFilter)
+);
     html += `
       <div
         class="calendar-day ${isToday ? 'today' : ''} ${isSelected ? 'selected' : ''}"
