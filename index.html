@@ -442,8 +442,21 @@ const habits=[
 'Escribir en mi diario',
 'Preparar el día siguiente'
 ];
-const defaults={checks:{},custom:[],notes:'',week:'',journal:[],priority:'Universidad',goal:'Mantener mi habitación ordenada'};
+
+const defaults={
+  checks:{},
+  custom:[],
+  notes:'',
+  week:'',
+  journal:[],
+  priority:'Universidad',
+  goal:'Mantener mi habitación ordenada',
+  events:[]
+};
+
 let data=JSON.parse(localStorage.getItem('dailyGlow')||'null')||defaults;
+data.events ??= [];
+
 function save(){localStorage.setItem('dailyGlow',JSON.stringify(data));render()}
 function key(){return new Date().toISOString().slice(0,10)}
 function checked(k){return !!(data.checks[key()]||{})[k]}
