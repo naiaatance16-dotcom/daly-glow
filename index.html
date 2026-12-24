@@ -748,7 +748,36 @@ function saveCalendarEvent() {
 }
 
 window.saveCalendarEvent = saveCalendarEvent;
+function editCalendarEvent(id) {
+  const event = data.events.find(event => event.id === id);
 
+  if (!event) return;
+
+  editingEventId = id;
+  selectedCalendarDate = event.date;
+
+  $('eventTitle').value = event.title;
+  $('eventCategory').value = event.category;
+  $('eventTime').value = event.time || '';
+  $('eventNotes').value = event.notes || '';
+
+  const date = new Date(event.date + 'T12:00:00');
+
+  $('eventFormDate').textContent =
+    date.toLocaleDateString('es-ES', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric'
+    });
+
+  $('eventForm').classList.remove('hidden');
+
+  renderCalendarEvents();
+  renderCalendar();
+}
+
+window.editCalendarEvent = editCalendarEvent;
 function renderCalendarEvents() {
   const events = data.events.filter(
     event => event.date === selectedCalendarDate
