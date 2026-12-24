@@ -400,8 +400,19 @@ function toggle(k,v){
  }
  save();
 }
-function addTask(){let v=$('newTask').value.trim();if(!v)return;data.custom.push(v);$('newTask').value='';save()}
-function render(){
+function addTask(){
+  let v = $('newTask').value.trim();
+  if(!v)return;
+
+  data.custom.push({
+    id: Date.now(),
+    text: v,
+    done: false
+  });
+
+  $('newTask').value = '';
+  save();
+}function render(){
  checkboxList('dailyList',daily,'d');
  checkboxList('roomList',room,'r');
  checkboxList('habitList',habits,'h');
