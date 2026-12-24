@@ -524,12 +524,16 @@ function saveChallenges(){
   const wasCompleted=!!data.challenges[id];
 
   if(completed && !wasCompleted){
-   data.xp=(data.xp||0)+50;
-   data.challengeXP[id]=true;
+    data.xp=(data.xp||0)+50;
+    data.challengeXP[id]=true;
+  }
+  else if(!completed && wasCompleted){
+    data.xp=Math.max(0,(data.xp||0)-50);
+    data.challengeXP[id]=false;
   }
 
   data.challenges[id]=completed;
- });
+});
 
  save();
  alert('¡Retos guardados! 🌷');
