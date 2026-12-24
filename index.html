@@ -390,15 +390,23 @@ function key(){return new Date().toISOString().slice(0,10)}
 function checked(k){return !!(data.checks[key()]||{})[k]}
 function checkboxList(id,items,prefix){$(id).innerHTML=items.map((s,i)=>`<label class="item"><input type="checkbox" ${checked(prefix+i)?'checked':''} onchange="toggle('${prefix+i}',this.checked)"><span class="${checked(prefix+i)?'done':''}">${s}</span></label>`).join('')}
 function toggle(k,v){
- data.checks[key()]??={};
- data.earnedChecks??={};
- data.checks[key()][k]=v;
- const rewardKey=key()+':'+k;
- if(v && !data.earnedChecks[rewardKey]){
-  data.xp=(data.xp||0)+10;
-  data.earnedChecks[rewardKey]=true;
- }
- save();
+  data.checks[key()]??={};
+  data.earnedChecks??={};
+
+  data.checks[key()][k]=v;
+
+  const rewardKey=key()+':'+k;
+
+  if(v && !data.earnedChecks[rewardKey]){
+    data.xp=(data.xp||0)+10;
+    data.earnedChecks[rewardKey]=true;
+  }
+  else if(!v && data.earnedChecks[rewardKey]){
+    data.xp=Math.max(0,(data.xp||0)-10);
+    delete data.earnedChecks[rewardKey];
+  }
+
+  save();
 }
  function toggleCustomTask(id, completed){
   const task = data.custom.find(t => t.id === id);
