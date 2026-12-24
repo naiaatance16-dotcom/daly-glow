@@ -719,6 +719,7 @@ function closeEventForm() {
 window.closeEventForm = closeEventForm;
 
 
+
 function saveCalendarEvent() {
   const title = $('eventTitle').value.trim();
 
@@ -736,15 +737,19 @@ function saveCalendarEvent() {
   };
 
   if (editingEventId !== null) {
-    const event = data.events.find(
-      event => event.id === editingEventId
+    const originalId = editingEventId;
+
+    data.events = data.events.filter(
+      event => event.id !== originalId
     );
 
-    if (event) {
-      Object.assign(event, eventData);
-    }
+    data.events.push({
+      id: originalId,
+      ...eventData
+    });
 
     editingEventId = null;
+
   } else {
     data.events.push({
       id: Date.now(),
@@ -761,10 +766,8 @@ function saveCalendarEvent() {
   renderCalendarEvents();
   renderCalendar();
 
-  alert('¡Evento guardado correctamente! 🤎');
+  alert('¡Evento actualizado correctamente! 🤎');
 }
-
-
 
 window.saveCalendarEvent = saveCalendarEvent;
 function editCalendarEvent(id) {
